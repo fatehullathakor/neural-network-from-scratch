@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; font-family: Inter, system-ui, sans-serif; }
+  .wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px; }
+  canvas { background: #000; border-radius: 14px; border: 2px solid #334155; touch-action: none; cursor: crosshair;
+           box-shadow: 0 8px 24px rgba(0,0,0,.35); max-width: 100%; }
+  .row { display: flex; gap: 10px; align-items: center; color: #94a3b8; font-size: 13px; }
+  button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 7px 16px;
+           font-size: 14px; cursor: pointer; }
+  button:hover { border-color: #7c3aed; }
+  button.primary { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  input[type=range] { accent-color: #7c3aed; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c" width="280" height="280" aria-label="Drawing canvas: draw a digit"></canvas>
+  <div class="row">
+    <button id="clear">Clear canvas</button>
+    <button id="predict" class="primary">Predict</button>
+    <label>Brush <input id="brush" type="range" min="10" max="30" value="18" /></label>
+  </div>
+</div>
+<script>
+// Minimal implementation of Streamlit's custom-component protocol (no npm build needed).
+function send(type, data) { window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, data), "*"); }
+const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+let drawing = false, last = null, live = true, counter = 0;
+
+function clearCanvas() { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+function pos(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height };
+}
+function stroke(p) {
+  ctx.strokeStyle = "#fff"; ctx.fillStyle = "#fff"; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.lineWidth = +document.getElementById("brush").value;
+  ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+}
+function emit(action) {
+  counter += 1;
+  send("streamlit:setComponentValue", { value: { image: canvas.toDataURL("image/png"), action: action, id: counter }, dataType: "json" });
+}
+canvas.addEventListener("pointerdown", e => { drawing = true; last = pos(e); stroke({ x: last.x + 0.01, y: last.y }); canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e => { if (drawing) stroke(pos(e)); });
+const end = () => { if (drawing) { drawing = false; if (live) emit("stroke"); } };
+canvas.addEventListener("pointerup", end); canvas.addEventListener("pointerleave", end);
+document.getElementById("clear").onclick = () => { clearCanvas(); emit("clear"); };
+document.getElementById("predict").onclick = () => emit("predict");
+
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "streamlit:render") {
+    const args = e.data.args || {};
+    live = args.live !== false;
+  }
+});
+clearCanvas();
+send("streamlit:componentReady", { apiVersion: 1 });
+send("streamlit:setFrameHeight", { height: 340 });
+</script>
+</body>
+</html>

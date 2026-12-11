@@ -1,0 +1,31 @@
+{
+  "baseline": {
+    "architecture": [
+      784,
+      10,
+      10
+    ],
+    "parameters": 7960,
+    "test_accuracy": 0.941,
+    "test_loss": 0.2059743970393065,
+    "macro_f1": 0.9401262658676177,
+    "weighted_f1": 0.940879755406641,
+    "correct_predictions": 9410,
+    "incorrect_predictions": 590
+  },
+  "improved": {
+    "architecture": [
+      784,
+      128,
+      64,
+      10
+    ],
+    "parameters": 109386,
+    "test_accuracy": 0.9787,
+    "test_loss": 0.0730645857504073,
+    "macro_f1": 0.9784997765181151,
+    "weighted_f1": 0.9786890820097021,
+    "correct_predictions": 9787,
+    "incorrect_predictions": 213
+  }
+}

@@ -1,0 +1,47 @@
+
+=== baseline (784 -> 10 -> 10, 7,960 params) ===
+Test accuracy: 0.9410 | Test loss: 0.2060 | correct 9410 / incorrect 590
+       class  precision     recall   f1-score    support
+           0     0.9548     0.9694     0.9620        980
+           1     0.9705     0.9859     0.9781       1135
+           2     0.9310     0.9409     0.9359       1032
+           3     0.9337     0.9059     0.9196       1010
+           4     0.9376     0.9481     0.9428        982
+           5     0.9182     0.9058     0.9120        892
+           6     0.9429     0.9645     0.9536        958
+           7     0.9558     0.9455     0.9506       1028
+           8     0.9179     0.9189     0.9184        974
+           9     0.9400     0.9167     0.9282       1009
+
+    accuracy                           0.9410      10000
+   macro avg     0.9402     0.9402     0.9401      10000
+weighted avg     0.9409     0.9410     0.9409      10000
+scikit-learn cross-check agrees: True (max diff 1.11e-16)
+Top confusions: 9->4 (33), 3->5 (31), 7->2 (25), 4->9 (24), 3->2 (23)
+
+=== improved (784 -> 128 -> 64 -> 10, 109,386 params) ===
+Test accuracy: 0.9787 | Test loss: 0.0731 | correct 9787 / incorrect 213
+       class  precision     recall   f1-score    support
+           0     0.9808     0.9888     0.9848        980
+           1     0.9869     0.9956     0.9912       1135
+           2     0.9814     0.9729     0.9771       1032
+           3     0.9678     0.9812     0.9744       1010
+           4     0.9748     0.9857     0.9803        982
+           5     0.9862     0.9641     0.9751        892
+           6     0.9832     0.9760     0.9796        958
+           7     0.9823     0.9698     0.9760       1028
+           8     0.9703     0.9723     0.9713        974
+           9     0.9733     0.9772     0.9753       1009
+
+    accuracy                           0.9787      10000
+   macro avg     0.9787     0.9784     0.9785      10000
+weighted avg     0.9787     0.9787     0.9787      10000
+scikit-learn cross-check agrees: True (max diff 1.11e-16)
+Top confusions: 5->3 (17), 7->9 (10), 8->3 (8), 6->4 (8), 2->8 (8)
+
+Model comparison:
+  baseline   acc=0.9410 loss=0.2060 macroF1=0.9401 params=7,960
+  improved   acc=0.9787 loss=0.0731 macroF1=0.9785 params=109,386
+
+Metrics saved to /home/user/neural-network-from-scratch/outputs/metrics
+Figures saved to /home/user/neural-network-from-scratch/outputs/figures

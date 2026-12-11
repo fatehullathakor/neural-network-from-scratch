@@ -1,0 +1,316 @@
+{
+  "model": "baseline",
+  "architecture": [
+    784,
+    10,
+    10
+  ],
+  "parameters": 7960,
+  "test_samples": 10000,
+  "test_accuracy": 0.941,
+  "test_loss": 0.2059743970393065,
+  "correct_predictions": 9410,
+  "incorrect_predictions": 590,
+  "macro_f1": 0.9401262658676177,
+  "weighted_f1": 0.940879755406641,
+  "mean_confidence_correct": 0.9597442942235356,
+  "mean_confidence_incorrect": 0.7039743845443863,
+  "classification_report": {
+    "per_class": {
+      "0": {
+        "precision": 0.9547738693467337,
+        "recall": 0.9693877551020408,
+        "f1": 0.9620253164556962,
+        "support": 980,
+        "accuracy": 0.9693877551020408
+      },
+      "1": {
+        "precision": 0.9705117085862967,
+        "recall": 0.9859030837004406,
+        "f1": 0.9781468531468532,
+        "support": 1135,
+        "accuracy": 0.9859030837004406
+      },
+      "2": {
+        "precision": 0.9309683604985618,
+        "recall": 0.9408914728682171,
+        "f1": 0.9359036144578313,
+        "support": 1032,
+        "accuracy": 0.9408914728682171
+      },
+      "3": {
+        "precision": 0.9336734693877551,
+        "recall": 0.905940594059406,
+        "f1": 0.9195979899497488,
+        "support": 1010,
+        "accuracy": 0.905940594059406
+      },
+      "4": {
+        "precision": 0.9375629405840886,
+        "recall": 0.9480651731160896,
+        "f1": 0.9427848101265823,
+        "support": 982,
+        "accuracy": 0.9480651731160896
+      },
+      "5": {
+        "precision": 0.9181818181818182,
+        "recall": 0.905829596412556,
+        "f1": 0.9119638826185101,
+        "support": 892,
+        "accuracy": 0.905829596412556
+      },
+      "6": {
+        "precision": 0.9428571428571428,
+        "recall": 0.964509394572025,
+        "f1": 0.9535603715170278,
+        "support": 958,
+        "accuracy": 0.964509394572025
+      },
+      "7": {
+        "precision": 0.9557522123893806,
+        "recall": 0.9455252918287937,
+        "f1": 0.9506112469437653,
+        "support": 1028,
+        "accuracy": 0.9455252918287937
+      },
+      "8": {
+        "precision": 0.9179487179487179,
+        "recall": 0.9188911704312115,
+        "f1": 0.918419702411493,
+        "support": 974,
+        "accuracy": 0.9188911704312115
+      },
+      "9": {
+        "precision": 0.9400406504065041,
+        "recall": 0.9167492566897919,
+        "f1": 0.9282488710486704,
+        "support": 1009,
+        "accuracy": 0.9167492566897919
+      }
+    },
+    "macro_avg": {
+      "precision": 0.9402270890186999,
+      "recall": 0.9401692788780572,
+      "f1": 0.9401262658676177
+    },
+    "weighted_avg": {
+      "precision": 0.9409037207528791,
+      "recall": 0.9410000000000001,
+      "f1": 0.940879755406641
+    },
+    "accuracy": 0.941,
+    "confusion_matrix": [
+      [
+        950,
+        0,
+        1,
+        1,
+        2,
+        8,
+        10,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        1119,
+        2,
+        2,
+        0,
+        2,
+        3,
+        1,
+        6,
+        0
+      ],
+      [
+        10,
+        4,
+        971,
+        4,
+        4,
+        3,
+        11,
+        13,
+        11,
+        1
+      ],
+      [
+        2,
+        2,
+        23,
+        915,
+        0,
+        31,
+        1,
+        10,
+        21,
+        5
+      ],
+      [
+        2,
+        1,
+        6,
+        1,
+        931,
+        1,
+        12,
+        1,
+        3,
+        24
+      ],
+      [
+        10,
+        4,
+        7,
+        19,
+        7,
+        808,
+        9,
+        3,
+        19,
+        6
+      ],
+      [
+        10,
+        4,
+        3,
+        0,
+        6,
+        6,
+        924,
+        0,
+        5,
+        0
+      ],
+      [
+        1,
+        7,
+        25,
+        6,
+        4,
+        0,
+        0,
+        972,
+        3,
+        10
+      ],
+      [
+        4,
+        6,
+        5,
+        18,
+        6,
+        15,
+        10,
+        5,
+        895,
+        10
+      ],
+      [
+        6,
+        6,
+        0,
+        14,
+        33,
+        6,
+        0,
+        10,
+        9,
+        925
+      ]
+    ]
+  },
+  "top_confusions": [
+    {
+      "true": 9,
+      "predicted": 4,
+      "count": 33,
+      "explanation": "An open-top 4 and a 9 differ only by whether the top loop is closed."
+    },
+    {
+      "true": 3,
+      "predicted": 5,
+      "count": 31,
+      "explanation": "3 and 5 share the same lower curve; a short top bar on a 5 looks like a 3."
+    },
+    {
+      "true": 7,
+      "predicted": 2,
+      "count": 25,
+      "explanation": "A 7 with a curved stem or a crossbar resembles a 2 with a flat base."
+    },
+    {
+      "true": 4,
+      "predicted": 9,
+      "count": 24,
+      "explanation": "An open-top 4 and a 9 differ only by whether the top loop is closed."
+    },
+    {
+      "true": 3,
+      "predicted": 2,
+      "count": 23,
+      "explanation": "The upper curves of 2 and 3 are nearly identical."
+    },
+    {
+      "true": 3,
+      "predicted": 8,
+      "count": 21,
+      "explanation": "A 3 whose left side is partially closed looks like an 8."
+    },
+    {
+      "true": 5,
+      "predicted": 8,
+      "count": 19,
+      "explanation": "A 5 with a closed lower loop resembles an 8."
+    },
+    {
+      "true": 5,
+      "predicted": 3,
+      "count": 19,
+      "explanation": "3 and 5 share the same lower curve; a short top bar on a 5 looks like a 3."
+    },
+    {
+      "true": 8,
+      "predicted": 3,
+      "count": 18,
+      "explanation": "A 3 whose left side is partially closed looks like an 8."
+    },
+    {
+      "true": 8,
+      "predicted": 5,
+      "count": 15,
+      "explanation": "A 5 with a closed lower loop resembles an 8."
+    }
+  ],
+  "sklearn_crosscheck": {
+    "max_abs_diff_per_class": 1.1102230246251565e-16,
+    "accuracy_diff": 0.0,
+    "agrees": true
+  },
+  "training": {
+    "best_epoch": 27,
+    "best_val_loss": 0.23103757724448723,
+    "val_acc": 0.9396666666666667,
+    "config": {
+      "name": "baseline",
+      "hidden_sizes": [
+        10
+      ],
+      "learning_rate": 0.1,
+      "epochs": 30,
+      "batch_size": 64,
+      "seed": 42,
+      "patience": 5,
+      "min_delta": 0.0001,
+      "optimizer": "sgd",
+      "momentum": 0.9,
+      "layer_sizes": [
+        784,
+        10,
+        10
+      ]
+    }
+  }
+}

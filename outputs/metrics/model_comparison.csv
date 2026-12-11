@@ -1,0 +1,3 @@
+model,architecture,parameters,test_accuracy,test_loss,macro_f1,weighted_f1
+baseline,784-10-10,7960,0.9410,0.2060,0.9401,0.9409
+improved,784-128-64-10,109386,0.9787,0.0731,0.9785,0.9787
