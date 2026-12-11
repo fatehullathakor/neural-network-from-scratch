@@ -1,0 +1,15 @@
+# Core (the neural network itself uses only NumPy)
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+seaborn>=0.13
+pillow>=10.0
+scikit-learn>=1.4        # data split + independent metric cross-check only
+# Frontend
+streamlit>=1.40
+plotly>=5.20
+# Testing & notebook
+pytest>=8.0
+jupyter>=1.0
+nbconvert>=7.0
+ipykernel>=6.0

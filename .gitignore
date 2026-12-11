@@ -1,0 +1,20 @@
+# Python / environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Dataset (downloaded automatically by src/dataset.py)
+data/*
+!data/.gitkeep
+
+# Large or regenerable outputs
+outputs/metrics/*_test_predictions.npz
+models/*_quick_model.npz
+outputs/figures/*quick*
+outputs/training_history/*quick*
+models/checkpoints/
